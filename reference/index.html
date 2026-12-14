@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#ff4f5e" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="I'm an independent software dev, music producer, linux enthusiast, and I enjoy problem solving. I have lot's of motivation for programming, design, UI/UX, and cybersecurity." />
+    <meta name="keywords" content="virex, virex portfolio, software researcher, systems programming, cybersecurity, security research, devlog, photography, lens" />
+    <meta name="author" content="virex" />
+    <meta name="robots" content="index, follow" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <meta property="og:title" content="Virex" />
+    <meta property="og:description" content="I'm an independent software dev, music producer, linux enthusiast, and I enjoy problem solving. I have lot's of motivation for programming, design, UI/UX, and cybersecurity." />
+    <meta property="og:image" content="/photography/pfp/main.jpg" />
+    <meta property="og:url" content="https://stabbed.wtf/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Virex" />
+    <meta name="twitter:description" content="independent software dev, music producer, linux enthusiast, and problem solver." />
+    <meta name="twitter:image" content="/photography/pfp/main.jpg" />
+    <title>Stabbed.wtf | Portfolio</title>
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('virex-settings');
+          const settings = saved ? JSON.parse(saved) : { mode: 'system', accent: 'virex', hue: 360, saturation: 84 };
+          const ACCENT_HUES = { blue: 240, green: 150, red: 0, purple: 300, orange: 30, virex: 360, custom: 220 };
+          const root = document.documentElement;
+          
+          let mode = settings.mode;
+          if (mode === 'system') {
+            mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          root.classList.toggle('dark', mode === 'dark');
+          
+          const h = settings.accent === 'custom' ? settings.hue : ACCENT_HUES[settings.accent];
+          const s = settings.accent === 'custom' ? settings.saturation : settings.accent === 'virex' ? 84 : 100;
+          root.style.setProperty('--primary-hue', h);
+          root.style.setProperty('--primary-chroma', (s / 100 * 0.3).toFixed(3));
+          
+          if (settings.brutalistMode) root.classList.add('brutalist-mode');
+          if (settings.developerFont) root.classList.add('developer-font');
+
+        } catch (e) {}
+      })();
+    </script>
+    
+    <style id="critical-roboto-flex">
+      @font-face {
+        font-family: 'Google Sans Flex Local';
+        font-style: normal;
+        font-weight: 1 1000;
+        font-display: swap;
+        src: url('/fonts/GoogleSansFlex-Variable.woff2') format('woff2');
+        unicode-range: U+0000-00FF;
+      }
+      @font-face {
+        font-family: 'Material Symbols Rounded';
+        font-style: normal;
+        font-weight: 1 1000;
+        font-display: block;
+        src: url('/fonts/MaterialSymbolsRounded.woff2') format('woff2');
+      }
+      html, body, #root, .app-root {
+        font-family: 'Google Sans Flex Local', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-variation-settings: "wght" var(--gsf-wght, 820), "wdth" var(--gsf-wdth, 80), "slnt" var(--gsf-slnt, 0), "GRAD" var(--gsf-grad, 0), "ROND" var(--gsf-rond, 0);
+        font-weight: var(--gsf-wght, 820);
+        font-stretch: calc(var(--gsf-wdth, 80) * 1%);
+      }
+      .material-symbols-rounded {
+        font-family: 'Material Symbols Rounded', sans-serif !important;
+        font-weight: normal !important;
+        font-stretch: 100% !important;
+        font-style: normal !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+        font-feature-settings: 'liga' 1 !important;
+        -webkit-font-feature-settings: 'liga' 1 !important;
+        font-variant-ligatures: normal !important;
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+<script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
